@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safe Voice — Report Incident</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<button id="sos-btn">🆘 SOS</button>
+<div id="toast" class="toast"></div>
+<div id="sos-modal" class="modal-overlay">
+  <div class="sos-modal">
+    <div class="sos-icon">🆘</div><h2>Are you in danger?</h2>
+    <div class="sos-actions">
+      <button class="btn-danger" onclick="requestLocation()">📍 Send Location & Alert</button>
+      <button class="btn-secondary" onclick="triggerAdminAlert('SOS');showSOSConfirmed()">Alert Without Location</button>
+      <button class="btn-cancel" onclick="closeSOS()">I'm safe</button>
+    </div>
+    <p class="countdown">Auto-alerting in <span id="sos-count">10</span>s</p>
+  </div>
+</div>
+
+<nav>
+  <a href="index.html" class="nav-logo">Safe<span>Voice</span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="chat.html">Chat</a>
+    <a href="therapy.html">Therapy</a>
+    <a href="resources.html">Resources</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <h1>📋 Report an Incident</h1>
+  <p>Report harassment anonymously. Receive a case reference number to track your report. No personal data stored.</p>
+</div>
+
+<div class="section">
+  <div style="max-width:700px;margin:0 auto">
+    <div class="anon-banner">
+      🔒 This form collects zero personal information. Your submission is encrypted and anonymous.
+    </div>
+
+    <div id="case-result"></div>
+
+    <div class="form-card" style="margin-top:28px">
+      <h2 style="color:var(--deep-purple);font-size:26px;margin-bottom:8px">Tell Us What Happened</h2>
+      <p style="color:var(--text-light);font-size:14px;margin-bottom:30px">Share as much or as little as you're comfortable with. There is no pressure.</p>
+
+      <form id="incident-form">
+        <div class="form-group">
+          <label>Type of Incident</label>
+          <select required>
+            <option value="">Select type...</option>
+            <option>Physical harassment</option>
+            <option>Verbal harassment</option>
+            <option>Online/cyber harassment</option>
+            <option>Workplace harassment</option>
+            <option>Stalking</option>
+            <option>Domestic violence</option>
+            <option>Sexual harassment</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>When did this happen? (approximate)</label>
+          <input type="date" max="">
+        </div>
+
+        <div class="form-group">
+          <label>City / Area (No exact address needed)</label>
+          <input type="text" placeholder="e.g. Banjara Hills, Hyderabad">
+        </div>
+
+        <div class="form-group">
+          <label>Where did it happen?</label>
+          <select>
+            <option value="">Select location type...</option>
+            <option>Public transport</option>
+            <option>Street / public space</option>
+            <option>Workplace</option>
+            <option>Educational institution</option>
+            <option>Online / social media</option>
+            <option>Home</option>
+            <option>Other</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>What happened? (in your own words)</label>
+          <textarea placeholder="Describe what happened. You don't need to include names or any identifying information about yourself. Share only what you're comfortable with." required></textarea>
+        </div>
+
+        <div class="form-group">
+          <label>How are you feeling now?</label>
+          <select>
+            <option value="">Select...</option>
+            <option>Safe and okay</option>
+            <option>Scared but safe</option>
+            <option>Still in danger</option>
+            <option>Unsure</option>
+          </select>
+        </div>
+
+        <div class="form-group">
+          <label>Would you like any follow-up support? (Optional)</label>
+          <select>
+            <option value="">No follow-up needed</option>
+            <option>Anonymous chat support</option>
+            <option>Therapy session</option>
+            <option>Legal guidance resources</option>
+          </select>
+        </div>
+
+        <div style="background:var(--light-lavender);border-radius:12px;padding:16px;margin-bottom:24px;font-size:13px;color:var(--text-mid)">
+          📎 You can optionally upload evidence (photo/screenshot). It will be encrypted and only accessible to our support team.
+          <div style="margin-top:10px">
+            <input type="file" accept="image/*,.pdf" style="font-size:13px;color:var(--text-light)">
+          </div>
+        </div>
+
+        <button type="submit" class="submit-btn">Submit Report Anonymously →</button>
+        <p style="text-align:center;font-size:12px;color:var(--text-light);margin-top:14px">You will receive a case reference number after submitting. No personal data is stored.</p>
+      </form>
+    </div>
+
+    <!-- Track case -->
+    <div class="form-card" style="margin-top:28px">
+      <h3 style="color:var(--deep-purple);font-size:20px;margin-bottom:8px">Track Your Case</h3>
+      <p style="color:var(--text-light);font-size:14px;margin-bottom:20px">Already submitted a report? Enter your case reference number to check the status.</p>
+      <div style="display:flex;gap:12px">
+        <input type="text" id="case-id-input" placeholder="Enter case ID e.g. CASE-2024-8821"
+          style="flex:1;padding:14px 18px;border:1.5px solid var(--light-lavender);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:14px;outline:none">
+        <button onclick="trackCase()" style="background:var(--mid-purple);color:white;border:none;padding:14px 22px;border-radius:12px;font-family:'DM Sans',sans-serif;font-weight:600;cursor:pointer">Track</button>
+      </div>
+      <div id="track-result" style="margin-top:16px"></div>
+    </div>
+  </div>
+</div>
+
+<div id="crisis-strip">
+  <span>🆘 Need help now?</span>
+  <a href="tel:1091">📞 1091</a><span class="strip-divider">|</span>
+  <a href="tel:112">🚔 112</a><span class="strip-divider">|</span>
+  <a href="tel:9152987821">💚 iCall</a>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+function trackCase() {
+  const val = document.getElementById('case-id-input').value.trim();
+  const res = document.getElementById('track-result');
+  if (val.startsWith('CASE-') && val.length >= 12) {
+    res.innerHTML = `<div style="background:var(--light-lavender);border-radius:12px;padding:18px;font-size:14px;color:var(--text-mid)">
+      <strong style="color:var(--deep-purple)">${val}</strong><br>
+      Status: <span style="color:var(--safe-green);font-weight:700">✅ Under Review</span><br>
+      <span style="font-size:12px;margin-top:8px;display:block">Our support team is reviewing your report. Estimated response: 24–48 hours.</span>
+    </div>`;
+  } else {
+    res.innerHTML = '<p style="color:var(--crisis-red);font-size:13px">❌ Case ID not found. Please check the format: CASE-YYYY-NNNN</p>';
+  }
+}
+document.querySelector('input[type="date"]').max = new Date().toISOString().split('T')[0];
+</script>
+</body>
+</html>

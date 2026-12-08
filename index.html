@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safe Voice — Your Voice, Your Safety</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<!-- SOS Button -->
+<button id="sos-btn">🆘 SOS</button>
+
+<!-- Floating Chat -->
+<button id="float-chat" title="Talk to someone now">💬</button>
+
+<!-- Toast -->
+<div id="toast" class="toast"></div>
+
+<!-- SOS Modal -->
+<div id="sos-modal" class="modal-overlay">
+  <div class="sos-modal">
+    <div class="sos-icon">🆘</div>
+    <h2>Are you in danger?</h2>
+    <p>We will alert our support team immediately. You can also share your location so help can reach you faster. Everything is anonymous.</p>
+    <div class="sos-actions">
+      <button class="btn-danger" onclick="requestLocation()">📍 Send Location & Alert Team</button>
+      <button class="btn-secondary" onclick="triggerAdminAlert('SOS - no location'); showSOSConfirmed()">🆘 Alert Team (No Location)</button>
+      <div class="helpline-grid">
+        <a href="tel:1091" class="helpline-btn"><span class="h-num">1091</span><span class="h-name">Women Helpline</span></a>
+        <a href="tel:112" class="helpline-btn"><span class="h-num">112</span><span class="h-name">Emergency</span></a>
+        <a href="tel:9152987821" class="helpline-btn"><span class="h-num">iCall</span><span class="h-name">9152987821</span></a>
+        <a href="tel:18602662345" class="helpline-btn"><span class="h-num">Vandrevala</span><span class="h-name">1860-266-2345</span></a>
+      </div>
+      <button class="btn-cancel" onclick="closeSOS()">I'm safe — close this</button>
+    </div>
+    <p class="countdown">Auto-alerting in <span id="sos-count">10</span> seconds</p>
+  </div>
+</div>
+
+<!-- Navbar -->
+<nav>
+  <a href="index.html" class="nav-logo">Safe<span>Voice</span></a>
+  <div class="nav-links">
+    <a href="chat.html">Talk Anonymously</a>
+    <a href="therapy.html">Therapy</a>
+    <a href="report.html">Report Incident</a>
+    <a href="resources.html">Resources</a>
+    <a href="calm.html">Calm Space</a>
+    <a href="admin.html">Admin</a>
+  </div>
+</nav>
+
+<!-- Hero -->
+<section class="hero">
+  <div class="hero-content">
+    <div class="hero-badge">🔒 100% Anonymous · No Personal Data Ever</div>
+    <h1>Your <span>Voice</span> Matters.<br>You Are Safe Here.</h1>
+    <p>A confidential space for women facing harassment to find support, book therapy, and get emergency help — without sharing any personal information.</p>
+    <div class="hero-buttons">
+      <a href="chat.html" class="btn-primary">💬 Talk to Someone Now</a>
+      <a href="token.html" class="btn-outline">🔑 Get Anonymous Access</a>
+    </div>
+    <div style="margin-top:30px">
+      <div class="anon-banner" style="background:rgba(255,255,255,0.1);border-color:rgba(255,255,255,0.2);color:rgba(255,255,255,0.9);">
+        🛡️ We never store your name, number, or identity. Ever.
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- Stats -->
+<div class="stats-section">
+  <div class="stat-item">
+    <span class="stat-num" data-count="1247" data-suffix="+">0</span>
+    <div class="stat-label">Women Supported</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-count="342" data-suffix="+">0</span>
+    <div class="stat-label">Therapy Sessions</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-count="89" data-suffix="%">0</span>
+    <div class="stat-label">Felt Safer After</div>
+  </div>
+  <div class="stat-item">
+    <span class="stat-num" data-count="24" data-suffix="/7">0</span>
+    <div class="stat-label">Always Available</div>
+  </div>
+</div>
+
+<!-- Features -->
+<div class="section">
+  <h2 class="section-title">Everything You Need. Nothing You Don't.</h2>
+  <p class="section-sub">Every feature is designed with your privacy and safety as the only priority.</p>
+  <div class="card-grid">
+    <div class="card">
+      <div class="card-icon">💬</div>
+      <h3>Anonymous Chat</h3>
+      <p>Talk to trained volunteers and counselors without revealing who you are. Just your Safe Voice token — nothing else.</p>
+      <a href="chat.html" class="card-link">Start chatting →</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🎤</div>
+      <h3>Voice Notes</h3>
+      <p>Sometimes words are hard. Send a voice note instead. Your voice message is heard only by the counselor in your session.</p>
+      <a href="chat.html" class="card-link">Try voice chat →</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧠</div>
+      <h3>AI Risk Detection</h3>
+      <p>Our AI silently monitors for signs of crisis and automatically escalates to a human counselor when needed. Available 24/7.</p>
+      <a href="chat.html" class="card-link">See it in action →</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🧑‍⚕️</div>
+      <h3>Therapy Sessions</h3>
+      <p>Book sessions with certified therapists specializing in trauma, harassment, PTSD, and anxiety. No name needed — ever.</p>
+      <a href="therapy.html" class="card-link">Book session →</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🆘</div>
+      <h3>One-Tap SOS</h3>
+      <p>Press SOS anywhere on this site. Your location is sent to our response team and emergency services are notified instantly.</p>
+      <a href="#" class="card-link" onclick="openSOS();return false">Test SOS →</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">🌿</div>
+      <h3>Calm Space</h3>
+      <p>Breathing exercises, grounding techniques, and affirmations designed to help you feel safe in moments of distress.</p>
+      <a href="calm.html" class="card-link">Find calm →</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">📋</div>
+      <h3>Report Incidents</h3>
+      <p>Report harassment incidents anonymously. Receive a case reference number to track progress. Zero personal data stored.</p>
+      <a href="report.html" class="card-link">Report safely →</a>
+    </div>
+    <div class="card">
+      <div class="card-icon">📚</div>
+      <h3>Resource Library</h3>
+      <p>Legal rights, coping strategies, safety planning guides — everything you need to understand your options and rights.</p>
+      <a href="resources.html" class="card-link">Explore resources →</a>
+    </div>
+  </div>
+</div>
+
+<!-- How it works -->
+<div style="background:white;padding:80px 0">
+  <div class="section" style="padding-top:0;padding-bottom:0">
+    <h2 class="section-title">How It Works</h2>
+    <p class="section-sub">Three simple steps. No personal information needed at any point.</p>
+    <div class="card-grid" style="grid-template-columns:repeat(3,1fr)">
+      <div style="text-align:center;padding:30px">
+        <div style="font-size:52px;margin-bottom:18px">🔑</div>
+        <h3 style="color:var(--deep-purple);font-size:20px;margin-bottom:10px">1. Get Your Token</h3>
+        <p style="color:var(--text-light);font-size:14px;line-height:1.7">Receive an anonymous Safe Voice token. This is your only identity on this platform. No name, no number.</p>
+      </div>
+      <div style="text-align:center;padding:30px">
+        <div style="font-size:52px;margin-bottom:18px">💬</div>
+        <h3 style="color:var(--deep-purple);font-size:20px;margin-bottom:10px">2. Reach Out</h3>
+        <p style="color:var(--text-light);font-size:14px;line-height:1.7">Chat, send voice notes, book therapy, or press SOS. Everything works with your token only.</p>
+      </div>
+      <div style="text-align:center;padding:30px">
+        <div style="font-size:52px;margin-bottom:18px">💜</div>
+        <h3 style="color:var(--deep-purple);font-size:20px;margin-bottom:10px">3. Get Support</h3>
+        <p style="color:var(--text-light);font-size:14px;line-height:1.7">Our trained volunteers, counselors, and therapists are here for you — anonymously, always.</p>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Testimonials -->
+<div class="section">
+  <h2 class="section-title">Voices of Strength</h2>
+  <p class="section-sub">Anonymous stories shared by women who found support here.</p>
+  <div class="card-grid">
+    <div class="card" style="border-left:4px solid var(--soft-purple)">
+      <p style="font-style:italic;color:var(--text-mid);font-size:15px;line-height:1.8">"I didn't have to tell them my name or where I lived. I just talked. For the first time in months, someone actually listened."</p>
+      <p style="margin-top:16px;font-size:13px;color:var(--text-light)">— Anonymous User · Hyderabad</p>
+    </div>
+    <div class="card" style="border-left:4px solid var(--soft-purple)">
+      <p style="font-style:italic;color:var(--text-mid);font-size:15px;line-height:1.8">"The therapy session helped me understand my trauma was real. The therapist was so patient. Knowing it was anonymous made me finally open up."</p>
+      <p style="margin-top:16px;font-size:13px;color:var(--text-light)">— Anonymous User · Bengaluru</p>
+    </div>
+    <div class="card" style="border-left:4px solid var(--soft-purple)">
+      <p style="font-style:italic;color:var(--text-mid);font-size:15px;line-height:1.8">"When I pressed SOS, someone was there within minutes. They didn't ask me to explain anything. They just made sure I was okay."</p>
+      <p style="margin-top:16px;font-size:13px;color:var(--text-light)">— Anonymous User · Mumbai</p>
+    </div>
+  </div>
+</div>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-logo">Safe<span style="color:var(--lavender)">Voice</span></div>
+  <p>A safe space for every woman. Your identity is never stored, shared, or used. This platform exists only to help you.</p>
+  <div class="privacy-badge">🔒 Zero personal data stored · End-to-end encrypted · No ads ever</div>
+</footer>
+
+<!-- Crisis Strip -->
+<div id="crisis-strip">
+  <span>🆘 Need help now?</span>
+  <a href="tel:1091">📞 1091 Women Helpline</a>
+  <span class="strip-divider">|</span>
+  <a href="tel:112">🚔 112 Emergency</a>
+  <span class="strip-divider">|</span>
+  <a href="tel:9152987821">💚 iCall: 9152987821</a>
+  <span class="strip-divider">|</span>
+  <a href="tel:18602662345">💙 Vandrevala: 1860-266-2345</a>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

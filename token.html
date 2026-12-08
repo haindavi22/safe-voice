@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safe Voice — Get Your Anonymous Token</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<button id="sos-btn">🆘 SOS</button>
+<div id="toast" class="toast"></div>
+<div id="sos-modal" class="modal-overlay">
+  <div class="sos-modal">
+    <div class="sos-icon">🆘</div><h2>Are you in danger?</h2><p>We will alert our support team immediately.</p>
+    <div class="sos-actions">
+      <button class="btn-danger" onclick="requestLocation()">📍 Send Location & Alert</button>
+      <button class="btn-secondary" onclick="triggerAdminAlert('SOS');showSOSConfirmed()">Alert Without Location</button>
+      <div class="helpline-grid">
+        <a href="tel:1091" class="helpline-btn"><span class="h-num">1091</span><span class="h-name">Women Helpline</span></a>
+        <a href="tel:112" class="helpline-btn"><span class="h-num">112</span><span class="h-name">Emergency</span></a>
+      </div>
+      <button class="btn-cancel" onclick="closeSOS()">I'm safe</button>
+    </div>
+    <p class="countdown">Auto-alerting in <span id="sos-count">10</span>s</p>
+  </div>
+</div>
+
+<nav>
+  <a href="index.html" class="nav-logo">Safe<span>Voice</span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="chat.html">Chat</a>
+    <a href="therapy.html">Therapy</a>
+    <a href="resources.html">Resources</a>
+  </div>
+</nav>
+
+<div class="token-page">
+  <div class="token-card">
+    <div style="font-size:56px;margin-bottom:20px">🔑</div>
+    <h2>Your Anonymous Identity</h2>
+    <p>Safe Voice gives you a private token. This is your only identity here. No name, no phone, no email — just this token.</p>
+
+    <button class="btn-primary" id="generate-btn" style="width:100%;padding:18px;border:none;cursor:pointer;font-size:16px;border-radius:14px">
+      Generate My Safe Token
+    </button>
+
+    <div id="token-box" style="display:none">
+      <div class="token-generated">
+        <p>Your Safe Voice Token</p>
+        <div class="big-token" id="token-display">SAFE-XXXX-XXXX</div>
+        <button class="copy-btn" id="copy-token-btn">📋 Copy Token</button>
+      </div>
+
+      <div class="token-warning">
+        ⚠️ <strong>Save this token!</strong> It's your only way to return to your chats and therapy sessions. We don't store any details to recover it.
+      </div>
+
+      <div style="display:flex;flex-direction:column;gap:12px;margin-top:24px">
+        <a href="chat.html" class="btn-primary" style="display:block;text-align:center;padding:17px;border-radius:14px;text-decoration:none;font-size:15px;font-weight:700;background:var(--mid-purple);color:white">💬 Start Anonymous Chat</a>
+        <a href="therapy.html" style="display:block;text-align:center;padding:17px;border-radius:14px;text-decoration:none;font-size:15px;font-weight:600;background:var(--light-lavender);color:var(--deep-purple)">🧠 Book Therapy Session</a>
+      </div>
+    </div>
+
+    <div style="margin-top:28px;padding-top:24px;border-top:1px solid var(--light-lavender)">
+      <p style="font-size:13px;color:var(--text-light);line-height:1.7">Already have a token?</p>
+      <div style="display:flex;gap:10px;margin-top:12px">
+        <input type="text" placeholder="Enter your token e.g. SAFE-7X92-KL3M" 
+          style="flex:1;padding:13px 16px;border:1.5px solid var(--light-lavender);border-radius:12px;font-family:'DM Sans',sans-serif;font-size:14px;outline:none;color:var(--text-dark);"
+          id="return-token">
+        <button onclick="returnWithToken()" style="background:var(--mid-purple);color:white;border:none;padding:13px 18px;border-radius:12px;font-family:'DM Sans',sans-serif;font-weight:600;cursor:pointer;font-size:14px">Enter</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="crisis-strip">
+  <span>🆘 Need help now?</span>
+  <a href="tel:1091">📞 1091</a><span class="strip-divider">|</span>
+  <a href="tel:112">🚔 112</a><span class="strip-divider">|</span>
+  <a href="tel:9152987821">💚 iCall</a>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+function returnWithToken() {
+  const val = document.getElementById('return-token').value.trim();
+  if (val.startsWith('SAFE-') && val.length >= 12) {
+    sessionStorage.setItem('sv_token', val);
+    showToast('✅ Welcome back! Token accepted.');
+    setTimeout(() => { window.location.href = 'chat.html'; }, 1500);
+  } else {
+    showToast('❌ Invalid token format. Try SAFE-XXXX-XXXX');
+  }
+}
+</script>
+</body>
+</html>

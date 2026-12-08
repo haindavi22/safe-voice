@@ -1,0 +1,138 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safe Voice — Book Therapy</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<button id="sos-btn">🆘 SOS</button>
+<div id="toast" class="toast"></div>
+<div id="sos-modal" class="modal-overlay">
+  <div class="sos-modal">
+    <div class="sos-icon">🆘</div><h2>Are you in danger?</h2><p>We will alert our support team immediately.</p>
+    <div class="sos-actions">
+      <button class="btn-danger" onclick="requestLocation()">📍 Send Location & Alert</button>
+      <button class="btn-secondary" onclick="triggerAdminAlert('SOS');showSOSConfirmed()">Alert Without Location</button>
+      <div class="helpline-grid">
+        <a href="tel:1091" class="helpline-btn"><span class="h-num">1091</span><span class="h-name">Women Helpline</span></a>
+        <a href="tel:112" class="helpline-btn"><span class="h-num">112</span><span class="h-name">Emergency</span></a>
+      </div>
+      <button class="btn-cancel" onclick="closeSOS()">I'm safe</button>
+    </div>
+    <p class="countdown">Auto-alerting in <span id="sos-count">10</span>s</p>
+  </div>
+</div>
+
+<nav>
+  <a href="index.html" class="nav-logo">Safe<span>Voice</span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="chat.html">Chat</a>
+    <a href="report.html">Report</a>
+    <a href="resources.html">Resources</a>
+    <a href="calm.html">Calm Space</a>
+  </div>
+</nav>
+
+<div class="page-hero">
+  <h1>🧠 Anonymous Therapy</h1>
+  <p>Book sessions with certified therapists. Only your Safe Voice token is needed — no name, no number, no identity.</p>
+</div>
+
+<div class="section">
+  <div class="anon-banner">
+    🔒 Sessions are booked using your token only. Therapists are briefed on your anonymity. Session links are generated inside the app.
+  </div>
+
+  <h2 class="section-title" style="margin-top:40px">Our Therapists</h2>
+  <p class="section-sub">All therapists are certified, trauma-informed, and trained in survivor-centered care.</p>
+
+  <div class="therapy-grid">
+    <div class="therapist-card">
+      <div class="therapist-avatar">👩‍⚕️</div>
+      <h3>Dr. Priya Sharma</h3>
+      <span class="specialization">Trauma & PTSD</span>
+      <p>10+ years working with survivors of harassment and domestic violence. Specializes in EMDR therapy and trauma processing.</p>
+      <div style="font-size:13px;color:var(--text-light);margin-bottom:18px">
+        ⭐ 4.9 &nbsp;·&nbsp; 📅 Available Mon–Fri &nbsp;·&nbsp; 🌐 Telugu, Hindi, English
+      </div>
+      <button class="book-btn" onclick="bookSession('Dr. Priya Sharma', 'Trauma & PTSD')">Book Session →</button>
+    </div>
+
+    <div class="therapist-card">
+      <div class="therapist-avatar">👩‍💼</div>
+      <h3>Ms. Anita Reddy</h3>
+      <span class="specialization">Anxiety & Harassment</span>
+      <p>Specialized in workplace harassment and anxiety disorders. Uses CBT and mindfulness-based approaches for lasting recovery.</p>
+      <div style="font-size:13px;color:var(--text-light);margin-bottom:18px">
+        ⭐ 4.8 &nbsp;·&nbsp; 📅 Available Tue–Sat &nbsp;·&nbsp; 🌐 Telugu, English
+      </div>
+      <button class="book-btn" onclick="bookSession('Ms. Anita Reddy', 'Anxiety & Harassment')">Book Session →</button>
+    </div>
+
+    <div class="therapist-card">
+      <div class="therapist-avatar">🧑‍⚕️</div>
+      <h3>Dr. Kavitha Nair</h3>
+      <span class="specialization">Relationship Trauma</span>
+      <p>Expert in intimate partner violence recovery, boundary setting, and rebuilding self-worth after abusive relationships.</p>
+      <div style="font-size:13px;color:var(--text-light);margin-bottom:18px">
+        ⭐ 4.9 &nbsp;·&nbsp; 📅 Available Mon–Thu &nbsp;·&nbsp; 🌐 Malayalam, Hindi, English
+      </div>
+      <button class="book-btn" onclick="bookSession('Dr. Kavitha Nair', 'Relationship Trauma')">Book Session →</button>
+    </div>
+
+    <div class="therapist-card">
+      <div class="therapist-avatar">👩</div>
+      <h3>Ms. Deepa Iyer</h3>
+      <span class="specialization">Online Harassment</span>
+      <p>Specializes in cyberstalking, online harassment, and digital safety. Helps survivors navigate legal options and recovery.</p>
+      <div style="font-size:13px;color:var(--text-light);margin-bottom:18px">
+        ⭐ 4.7 &nbsp;·&nbsp; 📅 Available Wed–Sun &nbsp;·&nbsp; 🌐 Tamil, English
+      </div>
+      <button class="book-btn" onclick="bookSession('Ms. Deepa Iyer', 'Online Harassment')">Book Session →</button>
+    </div>
+  </div>
+
+  <!-- Why Therapists still matter -->
+  <div style="background:var(--light-lavender);border-radius:24px;padding:44px;margin-top:60px">
+    <h2 style="color:var(--deep-purple);font-size:28px;margin-bottom:16px">Why Do We Have Therapists If AI Detects Emotions?</h2>
+    <p style="color:var(--text-mid);font-size:16px;line-height:1.8;max-width:700px;margin-bottom:28px">
+      Our AI is like a smoke alarm — it detects danger instantly, 24/7, and calls for help. But you still need a firefighter to put out the fire.
+    </p>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:20px;max-width:700px">
+      <div style="background:white;border-radius:16px;padding:22px">
+        <div style="font-size:28px;margin-bottom:10px">🤖</div>
+        <h4 style="color:var(--deep-purple);margin-bottom:8px">AI Does</h4>
+        <ul style="color:var(--text-light);font-size:13px;line-height:1.9;padding-left:16px">
+          <li>Detects risk instantly</li>
+          <li>Available 24/7</li>
+          <li>Alerts the team</li>
+          <li>Provides first response</li>
+        </ul>
+      </div>
+      <div style="background:white;border-radius:16px;padding:22px">
+        <div style="font-size:28px;margin-bottom:10px">🧑‍⚕️</div>
+        <h4 style="color:var(--deep-purple);margin-bottom:8px">Therapist Does</h4>
+        <ul style="color:var(--text-light);font-size:13px;line-height:1.9;padding-left:16px">
+          <li>Heals deep trauma</li>
+          <li>Real human empathy</li>
+          <li>Clinical treatment</li>
+          <li>Long-term recovery</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div id="crisis-strip">
+  <span>🆘 Need help now?</span>
+  <a href="tel:1091">📞 1091</a><span class="strip-divider">|</span>
+  <a href="tel:112">🚔 112</a><span class="strip-divider">|</span>
+  <a href="tel:9152987821">💚 iCall</a>
+</div>
+
+<script src="js/main.js"></script>
+</body>
+</html>

@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safe Voice — Anonymous Chat</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<button id="sos-btn">🆘 SOS</button>
+<div id="toast" class="toast"></div>
+
+<!-- SOS Modal -->
+<div id="sos-modal" class="modal-overlay">
+  <div class="sos-modal">
+    <div class="sos-icon">🆘</div>
+    <h2>Are you in danger?</h2>
+    <p>We will alert our support team immediately.</p>
+    <div class="sos-actions">
+      <button class="btn-danger" onclick="requestLocation()">📍 Send Location & Alert Team</button>
+      <button class="btn-secondary" onclick="triggerAdminAlert('SOS');showSOSConfirmed()">🆘 Alert Without Location</button>
+      <div class="helpline-grid">
+        <a href="tel:1091" class="helpline-btn"><span class="h-num">1091</span><span class="h-name">Women Helpline</span></a>
+        <a href="tel:112" class="helpline-btn"><span class="h-num">112</span><span class="h-name">Emergency</span></a>
+        <a href="tel:9152987821" class="helpline-btn"><span class="h-num">iCall</span><span class="h-name">9152987821</span></a>
+        <a href="tel:18602662345" class="helpline-btn"><span class="h-num">Vandrevala</span><span class="h-name">1860-266-2345</span></a>
+      </div>
+      <button class="btn-cancel" onclick="closeSOS()">I'm safe</button>
+    </div>
+    <p class="countdown">Auto-alerting in <span id="sos-count">10</span>s</p>
+  </div>
+</div>
+
+<nav>
+  <a href="index.html" class="nav-logo">Safe<span>Voice</span></a>
+  <div class="nav-links">
+    <a href="index.html">Home</a>
+    <a href="therapy.html">Therapy</a>
+    <a href="report.html">Report</a>
+    <a href="resources.html">Resources</a>
+    <a href="calm.html">Calm Space</a>
+  </div>
+</nav>
+
+<div class="chat-container">
+  <!-- Chat Box -->
+  <div class="chat-box">
+    <div class="chat-header">
+      <div class="chat-avatar">💜</div>
+      <div class="chat-header-info">
+        <h3>Safe Voice Support</h3>
+        <p>Anonymous · Confidential · Always Here</p>
+      </div>
+      <div class="online-dot"></div>
+    </div>
+
+    <div class="chat-messages" id="chat-messages">
+      <!-- Messages injected by JS -->
+    </div>
+
+    <!-- Voice recording indicator -->
+    <div id="recording-indicator" style="display:none;padding:8px 24px;background:var(--crisis-light);color:var(--crisis-red);font-size:13px;font-weight:600;align-items:center;gap:10px">
+      <div style="width:10px;height:10px;border-radius:50%;background:var(--crisis-red);animation:pulse-record 1s infinite"></div>
+      Recording voice note... Tap 🎤 again to send
+    </div>
+
+    <div class="chat-input-area">
+      <textarea class="chat-input" id="chat-input" placeholder="Type your message... or use 🎤 to send a voice note" rows="1"></textarea>
+      <button class="voice-btn" id="voice-btn" title="Record voice note">🎤</button>
+      <button class="send-btn" id="send-btn" title="Send message">➤</button>
+    </div>
+
+    <div style="padding:10px 24px 16px;font-size:12px;color:var(--text-light);text-align:center">
+      🔒 This conversation is anonymous. Your token: <strong id="chat-token-display">Loading...</strong>
+    </div>
+  </div>
+
+  <!-- Risk Panel -->
+  <div>
+    <div class="risk-panel">
+      <h3>🧠 Safety Meter</h3>
+      <p style="font-size:12px;color:var(--text-light);margin-bottom:12px">AI monitors your messages to ensure you get the right level of support</p>
+      <div class="risk-meter">
+        <div class="risk-fill" id="risk-fill"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;color:var(--text-light);margin-top:4px">
+        <span>Safe</span><span>Concerned</span><span>At Risk</span><span>Crisis</span>
+      </div>
+      <div class="risk-label risk-safe" id="risk-label" style="margin-top:14px">Safe</div>
+      <div class="risk-desc" id="risk-desc">You are in a safe space here.</div>
+
+      <div style="display:flex;flex-direction:column;gap:8px;margin-top:16px">
+        <a href="tel:1091" style="background:var(--light-lavender);border-radius:10px;padding:11px;text-align:center;text-decoration:none;font-size:13px;font-weight:600;color:var(--deep-purple);display:block">📞 1091 Women Helpline</a>
+        <a href="tel:112" style="background:var(--crisis-light);border-radius:10px;padding:11px;text-align:center;text-decoration:none;font-size:13px;font-weight:600;color:var(--crisis-red);display:block">🚔 112 Emergency</a>
+        <a href="therapy.html" style="background:var(--deep-purple);border-radius:10px;padding:11px;text-align:center;text-decoration:none;font-size:13px;font-weight:600;color:white;display:block">🧠 Book Therapy</a>
+      </div>
+    </div>
+
+    <div class="token-display" style="margin-top:18px;background:white;border-radius:20px;padding:20px;box-shadow:var(--shadow);border:1px solid var(--light-lavender)">
+      <p style="font-size:12px;color:var(--text-light);margin-bottom:6px">Your Anonymous Token</p>
+      <div class="token-id" id="token-display-side">Loading...</div>
+      <p style="font-size:11px;color:var(--text-light);margin-top:8px">This is your only identity here</p>
+    </div>
+
+    <div style="background:white;border-radius:20px;padding:20px;box-shadow:var(--shadow);border:1px solid var(--light-lavender);margin-top:16px">
+      <p style="font-size:13px;font-weight:700;color:var(--deep-purple);margin-bottom:12px">Quick Actions</p>
+      <a href="calm.html" style="display:block;padding:11px;background:var(--light-lavender);border-radius:10px;text-decoration:none;font-size:13px;color:var(--deep-purple);font-weight:600;margin-bottom:8px;text-align:center">🌿 I need to calm down</a>
+      <a href="report.html" style="display:block;padding:11px;background:var(--light-lavender);border-radius:10px;text-decoration:none;font-size:13px;color:var(--deep-purple);font-weight:600;text-align:center">📋 Report an incident</a>
+    </div>
+  </div>
+</div>
+
+<!-- Crisis Strip -->
+<div id="crisis-strip">
+  <span>🆘 Need help now?</span>
+  <a href="tel:1091">📞 1091</a>
+  <span class="strip-divider">|</span>
+  <a href="tel:112">🚔 112</a>
+  <span class="strip-divider">|</span>
+  <a href="tel:9152987821">💚 iCall: 9152987821</a>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+  // Update token display
+  document.addEventListener('DOMContentLoaded', () => {
+    const t = getSessionToken();
+    const side = document.getElementById('token-display-side');
+    if (side) side.textContent = t;
+
+    // Voice recording indicator
+    const origToggle = toggleVoiceNote;
+    const voiceBtn = document.getElementById('voice-btn');
+    if (voiceBtn) {
+      voiceBtn.addEventListener('click', () => {
+        const ind = document.getElementById('recording-indicator');
+        if (ind) ind.style.display = isRecording ? 'none' : 'flex';
+      });
+    }
+  });
+</script>
+</body>
+</html>

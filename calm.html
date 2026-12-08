@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safe Voice — Calm Space</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background:#1A0A3D">
+<button id="sos-btn">🆘 SOS</button>
+<div id="toast" class="toast"></div>
+<div id="sos-modal" class="modal-overlay">
+  <div class="sos-modal">
+    <div class="sos-icon">🆘</div><h2>Are you in danger?</h2>
+    <div class="sos-actions">
+      <button class="btn-danger" onclick="requestLocation()">📍 Send Location & Alert</button>
+      <button class="btn-secondary" onclick="triggerAdminAlert('SOS');showSOSConfirmed()">Alert Without Location</button>
+      <button class="btn-cancel" onclick="closeSOS()">I'm safe</button>
+    </div>
+    <p class="countdown">Auto-alerting in <span id="sos-count">10</span>s</p>
+  </div>
+</div>
+
+<nav style="background:rgba(26,10,61,0.8)">
+  <a href="index.html" class="nav-logo">Safe<span>Voice</span></a>
+  <div class="nav-links">
+    <a href="index.html" style="color:var(--lavender)">Home</a>
+    <a href="chat.html" style="color:var(--lavender)">Chat</a>
+    <a href="therapy.html" style="color:var(--lavender)">Therapy</a>
+  </div>
+</nav>
+
+<div class="calm-page">
+  <div style="text-align:center">
+    <p style="color:var(--lavender);font-size:14px;letter-spacing:2px;text-transform:uppercase;margin-bottom:8px">Your Safe Space</p>
+    <h2 style="color:white;font-size:42px">You Are Safe Here</h2>
+    <p style="color:rgba(255,255,255,0.6);font-size:16px;margin-top:10px">Take a breath. You don't have to face this alone.</p>
+  </div>
+
+  <!-- Breathing Exercise -->
+  <div style="text-align:center">
+    <p style="color:var(--lavender);font-size:14px;margin-bottom:20px">Breathing Exercise — Tap to begin</p>
+    <div class="breathe-circle" id="breathe-circle">
+      <span id="breathe-text">Tap to Begin</span>
+    </div>
+    <p style="color:rgba(255,255,255,0.4);font-size:12px;margin-top:16px">4-4-4 breathing · Tap again to stop</p>
+  </div>
+
+  <!-- Affirmations -->
+  <div style="text-align:center;max-width:500px">
+    <div class="affirmation" id="affirmation">"What happened to you was not your fault."</div>
+    <button onclick="nextAffirmation()" style="margin-top:18px;background:rgba(255,255,255,0.1);border:1px solid rgba(255,255,255,0.2);color:var(--lavender);padding:10px 24px;border-radius:50px;font-family:'DM Sans',sans-serif;cursor:pointer;font-size:13px">
+      Next Affirmation →
+    </button>
+  </div>
+
+  <!-- 5-4-3-2-1 Grounding -->
+  <div style="text-align:center;max-width:560px;width:100%">
+    <h3 style="color:white;font-size:22px;margin-bottom:8px">5-4-3-2-1 Grounding</h3>
+    <p style="color:rgba(255,255,255,0.5);font-size:14px;margin-bottom:20px">Tap each step when you've done it</p>
+    <div class="grounding-steps">
+      <div class="ground-step" onclick="completeStep(this)">
+        <span class="ground-num">5</span>
+        <span>things you can <strong>SEE</strong> right now</span>
+      </div>
+      <div class="ground-step" onclick="completeStep(this)">
+        <span class="ground-num">4</span>
+        <span>things you can <strong>TOUCH</strong> or feel</span>
+      </div>
+      <div class="ground-step" onclick="completeStep(this)">
+        <span class="ground-num">3</span>
+        <span>things you can <strong>HEAR</strong></span>
+      </div>
+      <div class="ground-step" onclick="completeStep(this)">
+        <span class="ground-num">2</span>
+        <span>things you can <strong>SMELL</strong></span>
+      </div>
+      <div class="ground-step" onclick="completeStep(this)" id="last-step">
+        <span class="ground-num">1</span>
+        <span>thing you can <strong>TASTE</strong></span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Action buttons -->
+  <div style="display:flex;gap:14px;flex-wrap:wrap;justify-content:center">
+    <a href="chat.html" style="background:rgba(255,255,255,0.12);border:1px solid rgba(255,255,255,0.25);color:white;padding:15px 28px;border-radius:50px;text-decoration:none;font-size:14px;font-weight:600;transition:all 0.2s">💬 Talk to Someone</a>
+    <a href="therapy.html" style="background:var(--mid-purple);color:white;padding:15px 28px;border-radius:50px;text-decoration:none;font-size:14px;font-weight:600">🧠 Book Therapy</a>
+    <a href="tel:1091" style="background:rgba(217,48,37,0.3);border:1px solid rgba(217,48,37,0.5);color:white;padding:15px 28px;border-radius:50px;text-decoration:none;font-size:14px;font-weight:600">📞 Call 1091</a>
+  </div>
+</div>
+
+<div id="crisis-strip">
+  <a href="tel:1091">📞 1091</a><span class="strip-divider">|</span>
+  <a href="tel:112">🚔 112</a><span class="strip-divider">|</span>
+  <a href="tel:9152987821">💚 iCall: 9152987821</a>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+const affirmations = [
+  '"What happened to you was not your fault."',
+  '"You are stronger than you know."',
+  '"You deserve to be safe and loved."',
+  '"Your feelings are valid. Your pain is real."',
+  '"You have survived every difficult day so far."',
+  '"Reaching out for help is an act of courage."',
+  '"You matter. Your life has value."',
+  '"This moment will pass. You are not alone."',
+];
+let affIdx = 0;
+function nextAffirmation() {
+  affIdx = (affIdx + 1) % affirmations.length;
+  const el = document.getElementById('affirmation');
+  el.style.opacity = 0;
+  setTimeout(() => {
+    el.textContent = affirmations[affIdx];
+    el.style.opacity = 1;
+    el.style.transition = 'opacity 0.5s';
+  }, 300);
+}
+function completeStep(el) {
+  el.style.background = 'rgba(74,222,128,0.2)';
+  el.style.borderLeft = '3px solid #4ADE80';
+  el.innerHTML = el.innerHTML.replace('ground-step', '') + ' ✅';
+  if (el === document.getElementById('last-step')) {
+    setTimeout(() => showToast('🌟 Great job! You are grounded and present.'), 300);
+  }
+}
+</script>
+</body>
+</html>

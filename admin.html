@@ -1,0 +1,185 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Safe Voice — Admin Dashboard</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body style="background:#F0EDF8;padding:0">
+<div id="toast" class="toast"></div>
+
+<div class="admin-layout">
+  <!-- Sidebar -->
+  <div class="admin-sidebar">
+    <div class="logo">Safe<span style="color:var(--lavender)">Voice</span><br><span style="font-size:12px;opacity:0.5;font-family:'DM Sans',sans-serif;font-weight:400">Admin Panel</span></div>
+    <nav class="admin-nav">
+      <a href="#" class="active">🏠 Dashboard</a>
+      <a href="#sos-section">🚨 Live SOS Alerts</a>
+      <a href="#chats-section">💬 Active Chats</a>
+      <a href="#cases-section">📋 Cases</a>
+      <a href="#therapy-section">🧠 Therapy Sessions</a>
+      <a href="index.html">← Back to Site</a>
+    </nav>
+    <div style="position:absolute;bottom:80px;left:20px;right:20px">
+      <div style="background:rgba(255,255,255,0.08);border-radius:14px;padding:16px;font-size:13px">
+        <div style="color:rgba(255,255,255,0.5);margin-bottom:6px">Logged in as</div>
+        <div style="color:white;font-weight:600">Volunteer Admin</div>
+        <div style="color:rgba(255,255,255,0.4);font-size:12px;margin-top:4px">Safe Voice Team</div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Main -->
+  <div class="admin-main">
+    <div class="admin-header">
+      <h1>Live Dashboard</h1>
+      <div style="display:flex;align-items:center;gap:12px">
+        <div style="font-size:13px;color:var(--text-light)" id="live-time"></div>
+        <div style="background:var(--safe-light);color:var(--safe-green);padding:8px 16px;border-radius:50px;font-size:13px;font-weight:700">🟢 System Active</div>
+      </div>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+      <div class="stat-card">
+        <div class="s-icon">🚨</div>
+        <div class="s-num" style="color:var(--crisis-red)">3</div>
+        <div class="s-label">Active SOS Alerts</div>
+      </div>
+      <div class="stat-card">
+        <div class="s-icon">💬</div>
+        <div class="s-num">12</div>
+        <div class="s-label">Active Chats</div>
+      </div>
+      <div class="stat-card">
+        <div class="s-icon">🧠</div>
+        <div class="s-num">5</div>
+        <div class="s-label">Sessions Today</div>
+      </div>
+      <div class="stat-card">
+        <div class="s-icon">✅</div>
+        <div class="s-num">28</div>
+        <div class="s-label">Resolved Today</div>
+      </div>
+    </div>
+
+    <!-- SOS Alerts -->
+    <div id="sos-section">
+      <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:16px">
+        <h2 style="font-size:20px;color:var(--deep-purple)">🚨 Live SOS Alerts</h2>
+        <span style="background:var(--crisis-light);color:var(--crisis-red);padding:5px 14px;border-radius:50px;font-size:12px;font-weight:700">3 ACTIVE</span>
+      </div>
+      <div id="live-alerts">Loading alerts...</div>
+    </div>
+
+    <!-- Active Chats -->
+    <div id="chats-section" style="margin-top:36px">
+      <h2 style="font-size:20px;color:var(--deep-purple);margin-bottom:16px">💬 Active Anonymous Chats</h2>
+      <div style="background:white;border-radius:16px;overflow:hidden;box-shadow:var(--shadow);border:1px solid var(--light-lavender)">
+        <table style="width:100%;border-collapse:collapse">
+          <thead>
+            <tr style="background:var(--light-lavender)">
+              <th style="padding:14px 20px;text-align:left;font-size:13px;color:var(--text-mid);font-weight:700">Token</th>
+              <th style="padding:14px 20px;text-align:left;font-size:13px;color:var(--text-mid);font-weight:700">Risk Level</th>
+              <th style="padding:14px 20px;text-align:left;font-size:13px;color:var(--text-mid);font-weight:700">Last Message</th>
+              <th style="padding:14px 20px;text-align:left;font-size:13px;color:var(--text-mid);font-weight:700">Duration</th>
+              <th style="padding:14px 20px;text-align:left;font-size:13px;color:var(--text-mid);font-weight:700">Action</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr style="border-bottom:1px solid var(--light-lavender)">
+              <td style="padding:14px 20px;font-size:14px;font-weight:700;color:var(--deep-purple)">SAFE-7X92-KL3M</td>
+              <td style="padding:14px 20px"><span style="background:var(--crisis-light);color:var(--crisis-red);padding:4px 10px;border-radius:50px;font-size:12px;font-weight:700">🔴 Crisis</span></td>
+              <td style="padding:14px 20px;font-size:13px;color:var(--text-light)">"I can't go on like this..."</td>
+              <td style="padding:14px 20px;font-size:13px;color:var(--text-light)">8 min</td>
+              <td style="padding:14px 20px"><button class="btn-sm btn-sm-primary" onclick="showToast('💬 Joining chat with SAFE-7X92-KL3M')">Join Now</button></td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--light-lavender)">
+              <td style="padding:14px 20px;font-size:14px;font-weight:700;color:var(--deep-purple)">SAFE-3P44-MN8Q</td>
+              <td style="padding:14px 20px"><span style="background:var(--warning-light);color:var(--warning-orange);padding:4px 10px;border-radius:50px;font-size:12px;font-weight:700">🟠 At Risk</span></td>
+              <td style="padding:14px 20px;font-size:13px;color:var(--text-light)">"I feel so trapped and scared"</td>
+              <td style="padding:14px 20px;font-size:13px;color:var(--text-light)">15 min</td>
+              <td style="padding:14px 20px"><button class="btn-sm btn-sm-primary" onclick="showToast('💬 Joining chat with SAFE-3P44-MN8Q')">Join Now</button></td>
+            </tr>
+            <tr style="border-bottom:1px solid var(--light-lavender)">
+              <td style="padding:14px 20px;font-size:14px;font-weight:700;color:var(--deep-purple)">SAFE-9Z21-RT5K</td>
+              <td style="padding:14px 20px"><span style="background:#FEF9E6;color:var(--concern-yellow);padding:4px 10px;border-radius:50px;font-size:12px;font-weight:700">🟡 Concerned</span></td>
+              <td style="padding:14px 20px;font-size:13px;color:var(--text-light)">"I don't know what to do"</td>
+              <td style="padding:14px 20px;font-size:13px;color:var(--text-light)">22 min</td>
+              <td style="padding:14px 20px"><button class="btn-sm btn-sm-outline" onclick="showToast('💬 Monitoring SAFE-9Z21-RT5K')">Monitor</button></td>
+            </tr>
+            <tr>
+              <td style="padding:14px 20px;font-size:14px;font-weight:700;color:var(--deep-purple)">SAFE-4M77-QW2P</td>
+              <td style="padding:14px 20px"><span style="background:var(--safe-light);color:var(--safe-green);padding:4px 10px;border-radius:50px;font-size:12px;font-weight:700">🟢 Safe</span></td>
+              <td style="padding:14px 20px;font-size:13px;color:var(--text-light)">"Thank you for being here"</td>
+              <td style="padding:14px 20px;font-size:13px;color:var(--text-light)">35 min</td>
+              <td style="padding:14px 20px"><button class="btn-sm btn-sm-outline" onclick="showToast('✅ Marked as resolved')">Resolve</button></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+
+    <!-- Today's Therapy -->
+    <div id="therapy-section" style="margin-top:36px">
+      <h2 style="font-size:20px;color:var(--deep-purple);margin-bottom:16px">🧠 Today's Therapy Sessions</h2>
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px">
+        <div style="background:white;border-radius:16px;padding:22px;box-shadow:var(--shadow);border:1px solid var(--light-lavender)">
+          <div style="font-size:13px;color:var(--text-light);margin-bottom:8px">10:00 AM</div>
+          <div style="font-size:15px;font-weight:700;color:var(--deep-purple)">SAFE-7X92-KL3M</div>
+          <div style="font-size:13px;color:var(--soft-purple);margin-top:4px">Dr. Priya Sharma · Trauma</div>
+          <span style="background:var(--safe-light);color:var(--safe-green);padding:4px 10px;border-radius:50px;font-size:11px;font-weight:700;display:inline-block;margin-top:10px">✅ Completed</span>
+        </div>
+        <div style="background:white;border-radius:16px;padding:22px;box-shadow:var(--shadow);border:1px solid var(--light-lavender)">
+          <div style="font-size:13px;color:var(--text-light);margin-bottom:8px">2:00 PM</div>
+          <div style="font-size:15px;font-weight:700;color:var(--deep-purple)">SAFE-3P44-MN8Q</div>
+          <div style="font-size:13px;color:var(--soft-purple);margin-top:4px">Ms. Anita Reddy · Anxiety</div>
+          <span style="background:#FEF3E6;color:var(--warning-orange);padding:4px 10px;border-radius:50px;font-size:11px;font-weight:700;display:inline-block;margin-top:10px">⏳ In Progress</span>
+        </div>
+        <div style="background:white;border-radius:16px;padding:22px;box-shadow:var(--shadow);border:1px solid var(--light-lavender)">
+          <div style="font-size:13px;color:var(--text-light);margin-bottom:8px">4:00 PM</div>
+          <div style="font-size:15px;font-weight:700;color:var(--deep-purple)">SAFE-9Z21-RT5K</div>
+          <div style="font-size:13px;color:var(--soft-purple);margin-top:4px">Dr. Kavitha Nair · Relationship</div>
+          <span style="background:var(--light-lavender);color:var(--text-mid);padding:4px 10px;border-radius:50px;font-size:11px;font-weight:700;display:inline-block;margin-top:10px">📅 Upcoming</span>
+        </div>
+      </div>
+    </div>
+
+    <!-- Risk Overview -->
+    <div style="margin-top:36px;background:white;border-radius:20px;padding:28px;box-shadow:var(--shadow);border:1px solid var(--light-lavender)">
+      <h2 style="font-size:20px;color:var(--deep-purple);margin-bottom:20px">📊 Risk Level Overview — Today</h2>
+      <div style="display:grid;grid-template-columns:repeat(4,1fr);gap:16px">
+        <div style="text-align:center;padding:20px;background:var(--safe-light);border-radius:14px">
+          <div style="font-size:32px;font-weight:800;color:var(--safe-green)">8</div>
+          <div style="font-size:13px;color:var(--safe-green);font-weight:600;margin-top:4px">🟢 Safe</div>
+        </div>
+        <div style="text-align:center;padding:20px;background:#FEF9E6;border-radius:14px">
+          <div style="font-size:32px;font-weight:800;color:var(--concern-yellow)">6</div>
+          <div style="font-size:13px;color:var(--concern-yellow);font-weight:600;margin-top:4px">🟡 Concerned</div>
+        </div>
+        <div style="text-align:center;padding:20px;background:var(--warning-light);border-radius:14px">
+          <div style="font-size:32px;font-weight:800;color:var(--warning-orange)">4</div>
+          <div style="font-size:13px;color:var(--warning-orange);font-weight:600;margin-top:4px">🟠 At Risk</div>
+        </div>
+        <div style="text-align:center;padding:20px;background:var(--crisis-light);border-radius:14px">
+          <div style="font-size:32px;font-weight:800;color:var(--crisis-red)">3</div>
+          <div style="font-size:13px;color:var(--crisis-red);font-weight:600;margin-top:4px">🔴 Crisis</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="js/main.js"></script>
+<script>
+// Live clock
+function updateTime() {
+  const el = document.getElementById('live-time');
+  if (el) el.textContent = new Date().toLocaleString('en-IN', { weekday:'short', hour:'2-digit', minute:'2-digit', second:'2-digit' });
+}
+updateTime();
+setInterval(updateTime, 1000);
+</script>
+</body>
+</html>
